@@ -196,6 +196,8 @@ tried together.
 
 ## When it is switched off or removed
 
+To take it away: `blx remove reseller`, or Remove on the page Extensions.
+
 | | Servers and accounts | The seller's look and address | Shares, plans, messages, log |
 |---|---|---|---|
 | Switched off | stay and work | gone until it is on again; customers see your panel | kept |
