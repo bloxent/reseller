@@ -1,0 +1,991 @@
+/* Your classes start with rese: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(rese);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(rese);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel writes buttons, labels and titles in capitals. Ours are plain. */
+:is(.rese-page, .rese-ask, .rese-near) :is(h1, h2, h3, p, span, div, label, legend, button, a, dt, dd),
+.rese-title,
+[role='dialog'][data-reseller] button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+:is(.rese-page, .rese-near, .rese-ask) {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+.rese-page > * + * {
+    margin-block-start: 20px;
+}
+.rese-title {
+    display: block;
+}
+:is(.rese-ask, .rese-title)[dir='rtl'] {
+    text-align: right;
+}
+/* Every kind of field looks the same, on a card and in a dialog. */
+:is(.rese-page, .rese-ask) {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+.rese-ask {
+    max-height: min(68vh, 720px);
+    overflow-y: auto;
+    padding: 2px;
+}
+.rese-ask > * + * {
+    margin-block-start: 18px;
+}
+@media (min-width: 640px) {
+    .rese-ask[data-wide] {
+        width: 38rem;
+        max-width: 100%;
+    }
+}
+/* The panel gives a number field two borders, one around the other. */
+:is(.rese-page, .rese-ask) [data-ui='number-input'][data-part='root'] {
+    border-width: 0;
+}
+/* The sign that closes a dialog stands free, without a tile. */
+[role='dialog'][data-reseller] > div:last-child > button {
+    border-color: transparent;
+    background: transparent;
+}
+/* From right to left the title begins on the right, and the closing sign stands across from it. */
+[role='dialog'][data-reseller] [data-part='heading'] {
+    flex: 1;
+    min-width: 0;
+}
+[role='dialog'][data-reseller][data-reseller='rtl'] [data-part='title'] {
+    padding-inline: 16px 0;
+    direction: ltr;
+}
+[role='dialog'][data-reseller][data-reseller='rtl'] > div:last-child {
+    right: auto;
+    left: 0;
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. */
+.rese-quiet {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+    overflow-wrap: anywhere;
+}
+.rese-wrong {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+.rese-strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.rese-pre {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+.rese-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.rese-wait {
+    padding-block: 40px;
+}
+.rese-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 4px;
+    background: #3fb950;
+}
+.rese-dot[data-tone='wait'] {
+    background: #d9a21b;
+}
+.rese-dot[data-tone='bad'] {
+    background: #e5534b;
+}
+.rese-dot[data-tone='quiet'] {
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    background: none;
+}
+
+/* Boxes */
+.rese-box {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.rese-box > * + * {
+    margin-block-start: 14px;
+}
+.rese-box > :is(h2, h3) {
+    font-size: 16px;
+    font-weight: 600;
+}
+.rese-empty {
+    padding-block: 34px;
+    text-align: center;
+}
+.rese-empty > * + * {
+    margin-block-start: 8px;
+}
+.rese-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+.rese-line > * + *,
+.rese-buttons > * + * {
+    margin-block-start: 0;
+}
+.rese-state {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.rese-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.rese-two {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+}
+@media (min-width: 900px) {
+    .rese-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.rese-stack > * + * {
+    margin-block-start: 16px;
+}
+.rese-numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+.rese-number {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.rese-number > b {
+    display: block;
+    margin-block-start: 2px;
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tabs */
+.rese-tabs {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+}
+.rese-tab {
+    flex: none;
+    min-height: 42px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.rese-tab:hover,
+.rese-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.rese-tab[aria-selected='true'] {
+    border-color: var(--primary);
+}
+.rese-tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.rese-count {
+    margin-inline-start: 6px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Fields */
+.rese-field > .rese-label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.rese-field > :is(.rese-quiet, .rese-wrong) {
+    margin-block-start: 6px;
+    font-size: 13px;
+}
+.rese-fields {
+    display: grid;
+    gap: 14px;
+}
+@media (min-width: 560px) {
+    .rese-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rese-fields[data-three] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.rese-amount {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.rese-amount > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+.rese-amount > span {
+    font-size: 14px;
+}
+.rese-tick {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding-block: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+.rese-tick > :first-child {
+    margin-block-start: 3px;
+}
+.rese-tick > span:last-child {
+    min-width: 0;
+    flex: 1;
+}
+.rese-choices {
+    display: grid;
+    gap: 8px;
+}
+@media (min-width: 520px) {
+    .rese-choices[data-columns] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.rese-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 120ms ease-out;
+}
+.rese-choice:hover {
+    border-color: color-mix(in srgb, currentColor 30%, var(--border));
+}
+.rese-choice:active {
+    transform: scale(0.99);
+}
+.rese-choice[data-on] {
+    border-color: var(--primary);
+}
+.rese-choice:focus-within:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.rese-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.rese-fold > summary::-webkit-details-marker {
+    display: none;
+}
+.rese-fold > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease-out;
+}
+.rese-box.rese-fold > summary::after {
+    margin-inline-start: auto;
+}
+.rese-fold > summary .rese-quiet {
+    font-weight: 400;
+}
+.rese-fold[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.rese-fold > :not(summary) {
+    margin-block-start: 12px;
+}
+.rese-fold > :not(summary) > * + * {
+    margin-block-start: 16px;
+}
+.rese-fields > *,
+.rese-fold .rese-fields > * {
+    margin-block-start: 0;
+}
+
+/* What a server has */
+.rese-has {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 14px;
+}
+
+:is(.rese-bits, .rese-quiet.rese-bits) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+}
+
+/* A bill */
+.rese-bill > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 16px;
+    padding-block: 8px;
+    font-size: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.rese-bill > div:last-child {
+    border-bottom: 0;
+}
+.rese-bill dt {
+    overflow-wrap: anywhere;
+}
+.rese-bill dd {
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+/* Servers and wishes */
+.rese-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 16px;
+}
+.rese-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    transition: border-color 160ms ease-out;
+    animation: rese-in 180ms ease-out backwards;
+}
+.rese-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.rese-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+}
+.rese-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.rese-card .rese-has {
+    flex-direction: column;
+    gap: 5px;
+}
+.rese-card-end {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-block-start: auto;
+    padding-block-start: 4px;
+}
+/* Lists */
+.rese-list {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+}
+.rese-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 16px;
+    text-align: start;
+    font-size: 14px;
+}
+.rese-row + .rese-row,
+li + li > .rese-row {
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+button.rese-row {
+    cursor: pointer;
+    transition: background-color 140ms ease-out;
+}
+button.rese-row:hover {
+    background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+button.rese-row:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.rese-row > :first-child {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.rese-row > .rese-end {
+    margin-inline-start: auto;
+    text-align: end;
+}
+/* The panel's own notice keeps its distance on the right only. */
+.rese-page [data-ui='alert'][data-part='icon'] {
+    margin-inline: 0 12px;
+}
+.rese-row .rese-quiet {
+    font-size: 13px;
+}
+.rese-link {
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.rese-link:hover {
+    text-decoration: underline;
+}
+.rese-grip {
+    display: flex;
+    gap: 2px;
+}
+.rese-grip button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    min-height: 32px;
+    color: color-mix(in srgb, var(--foreground) 74%, transparent);
+    cursor: pointer;
+    transition: color 140ms ease-out;
+}
+.rese-grip button:hover {
+    color: var(--foreground);
+}
+.rese-grip button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.rese-scroll {
+    max-height: 250px;
+    overflow-y: auto;
+}
+.rese-save {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 5;
+}
+/* On a phone some menus have a bar of their own at the lower edge. */
+@media (max-width: 47.99rem) {
+    :root:has(#roost-menu) .rese-save {
+        inset-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* The line on the page of a server and above the list of servers */
+.rese-near {
+    margin-block-end: 16px;
+}
+.rese-near .rese-box {
+    padding: 12px 16px;
+    font-size: 14px;
+}
+.rese-after {
+    width: min(1200px, 100% - 2rem);
+    margin: 24px auto 16px;
+}
+/* Roost lets its pages run over the whole width. */
+:root:has(#roost-menu) .rese-after {
+    width: calc(100% - 2rem);
+}
+.rese-near .rese-box + .rese-box {
+    margin-block-start: 8px;
+}
+
+@media (pointer: coarse), (max-width: 47.99rem) {
+    :is(.rese-page, .rese-ask, .rese-near) button:not([role='switch'], [role='checkbox']) {
+        min-height: 40px;
+    }
+}
+.rese-in {
+    animation: rese-in 180ms ease-out;
+}
+.rese-in > * + * {
+    margin-block-start: 16px;
+}
+@keyframes rese-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+/* A question instead of the buttons, before something written is lost. */
+.rese-leave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+}
+.rese-leave > .rese-buttons {
+    margin-inline-start: auto;
+}
+.rese-block {
+    display: block;
+}
+.rese-short {
+    min-height: 44px;
+}
+.rese-tight > * + * {
+    margin-block-start: 6px;
+}
+.rese-warn > li {
+    align-items: baseline;
+    font-size: 14px;
+}
+.rese-search {
+    flex: 1 1 240px;
+    max-width: 420px;
+}
+.rese-ticks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    gap: 0 16px;
+}
+[aria-pressed='true'].rese-row {
+    box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+/* The share */
+.rese-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 14px 24px;
+}
+.rese-bar-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 12px;
+    font-size: 14px;
+}
+.rese-bar-much {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+}
+.rese-bar[data-over] .rese-bar-much {
+    color: color-mix(in oklab, #d9a21b 55%, var(--foreground));
+}
+.rese-bar-line {
+    display: flex;
+    overflow: hidden;
+    height: 8px;
+    margin-block-start: 6px;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--foreground) 16%, var(--card));
+}
+.rese-bar-line > span {
+    background: var(--primary);
+    transition: width 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.rese-bar-line > [data-wish] {
+    background: color-mix(in oklab, var(--primary) 50%, var(--foreground));
+}
+.rese-bar[data-over] .rese-bar-line > [data-wish] {
+    background: #d9a21b;
+}
+
+/* A slider for a size */
+.rese-slider > input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    border: 0;
+    background: none;
+    appearance: none;
+    cursor: pointer;
+    --run: linear-gradient(to right, var(--primary) calc(var(--at) * 100%), color-mix(in oklab, var(--foreground) 18%, var(--card)) 0);
+}
+[dir='rtl'] .rese-slider > input {
+    --run: linear-gradient(to left, var(--primary) calc(var(--at) * 100%), color-mix(in oklab, var(--foreground) 18%, var(--card)) 0);
+}
+.rese-slider > input::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--run);
+}
+.rese-slider > input::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--run);
+}
+.rese-slider > input::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -7px;
+    border: 3px solid var(--primary);
+    border-radius: 8px;
+    background: var(--background);
+    appearance: none;
+    transition: transform 140ms ease-out;
+}
+.rese-slider > input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--primary);
+    border-radius: 8px;
+    background: var(--background);
+}
+.rese-slider > input:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+}
+.rese-slider > input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -4px;
+    border-radius: 10px;
+}
+.rese-slider > input:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+/* What only this extension has. */
+.rese-press {
+    width: 100%;
+    text-align: start;
+    cursor: pointer;
+    transition: transform 120ms ease;
+}
+.rese-press:active {
+    transform: scale(0.99);
+}
+.rese-press:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.rese-colour {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.rese-colour > input[type='color'] {
+    flex: none;
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: none;
+    cursor: pointer;
+}
+.rese-colour > input[type='color']::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.rese-colour > input[type='color']::-webkit-color-swatch {
+    border: 0;
+    border-radius: 8px;
+}
+.rese-pairs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.rese-pairs > button {
+    width: 44px;
+    height: 32px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background-clip: padding-box !important;
+    /* The ground of a pair may be the one of the page. */
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 22%, transparent);
+    cursor: pointer;
+    transition: transform 120ms ease;
+}
+.rese-pairs > button:active {
+    transform: scale(0.95);
+}
+.rese-pairs > button[aria-pressed='true'] {
+    border-color: var(--ring);
+}
+.rese-pairs > button:focus-visible,
+.rese-picks > button:focus-visible,
+.rese-copy > button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.rese-picture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.rese-picture > img {
+    max-width: 160px;
+    max-height: 48px;
+    border-radius: 6px;
+}
+.rese-picture > img[data-icon] {
+    width: 32px;
+    height: 32px;
+}
+.rese-shop {
+    display: grid;
+    gap: 16px;
+}
+@media (min-width: 1100px) {
+    .rese-shop {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: start;
+    }
+    .rese-preview {
+        position: sticky;
+        top: 16px;
+    }
+}
+.rese-picks {
+    display: inline-flex;
+    gap: 4px;
+}
+.rese-picks > button {
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--muted-foreground);
+    transition: transform 120ms ease;
+}
+.rese-picks > button:active,
+.rese-copy > button:active {
+    transform: scale(0.97);
+}
+.rese-picks > button[aria-pressed='true'] {
+    border-color: var(--ring);
+    color: var(--foreground);
+}
+.rese-window {
+    overflow: hidden;
+    margin-inline: auto;
+    border: 1px solid var(--shop-line);
+    border-radius: 12px;
+    background: var(--shop-background);
+    color: var(--shop-text);
+    font-size: 14px;
+    transition: background 160ms ease;
+}
+.rese-window[data-phone] {
+    max-width: 300px;
+}
+.rese-window img {
+    max-width: 130px;
+    max-height: 32px;
+    object-fit: contain;
+}
+.rese-bar-top {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--shop-menu);
+    border-bottom: 1px solid var(--shop-line);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.rese-bar-top > img {
+    width: 16px;
+    height: 16px;
+}
+.rese-bar-top > bdi {
+    overflow: hidden;
+    margin-inline-start: auto;
+    text-overflow: ellipsis;
+    color: var(--shop-quiet);
+}
+.rese-window > iframe {
+    display: block;
+    width: 100%;
+    height: 440px;
+    border: 0;
+}
+.rese-brand {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+.rese-sheet {
+    padding: 14px;
+    border: 1px solid var(--shop-line);
+    border-radius: 10px;
+    background: var(--shop-surface);
+}
+.rese-sheet small,
+.rese-signin .rese-sheet > span {
+    display: block;
+    font-size: 12px;
+    color: var(--shop-quiet);
+}
+.rese-signin {
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+    padding: 34px 18px 42px;
+}
+.rese-signin > .rese-sheet {
+    width: min(100%, 280px);
+}
+.rese-signin i {
+    display: block;
+    height: 34px;
+    margin: 4px 0 12px;
+    border: 1px solid var(--shop-line);
+    border-radius: 8px;
+    background: var(--shop-raised);
+}
+.rese-window strong {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--shop-main);
+    color: var(--shop-on);
+}
+.rese-signin strong {
+    display: block;
+    text-align: center;
+}
+.rese-window em {
+    margin-inline-start: 12px;
+    font-style: normal;
+    text-decoration: underline;
+    color: var(--shop-mark);
+}
+.rese-panel {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    min-height: 300px;
+}
+.rese-side {
+    padding: 14px 10px;
+    background: var(--shop-menu);
+}
+.rese-side > span:not(.rese-brand) {
+    display: block;
+    margin-top: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: var(--shop-quiet);
+}
+.rese-side > span[data-on] {
+    background: var(--shop-raised);
+    color: var(--shop-text) !important;
+}
+.rese-main {
+    padding: 14px;
+}
+.rese-main > .rese-sheet {
+    margin-bottom: 10px;
+}
+.rese-window[data-phone] .rese-panel {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+}
+.rese-window[data-phone] .rese-side > span:not(.rese-brand) {
+    display: inline-block;
+}
+.rese-copy {
+    display: inline-flex;
+    gap: 8px;
+    align-items: flex-start;
+    max-width: 100%;
+}
+.rese-copy code {
+    overflow-wrap: anywhere;
+}
+.rese-copy > button {
+    flex: none;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--muted-foreground);
+    transition: transform 120ms ease;
+}
+.rese-copy[data-block] {
+    display: flex;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.rese-copy pre {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: left;
+}
+.rese-records .rese-bill dd {
+    display: grid;
+    gap: 6px;
+    justify-items: end;
+}
+@media (max-width: 47.99rem) {
+    .rese-panel {
+        grid-template-columns: 112px minmax(0, 1fr);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rese-press,
+    .rese-pairs > button,
+    .rese-picks > button,
+    .rese-copy > button,
+    .rese-window {
+        transition: none;
+    }
+}

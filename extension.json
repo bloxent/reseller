@@ -1,0 +1,24 @@
+{
+  "id": "reseller",
+  "name": "Reseller",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Customers of yours sell servers to customers of their own, inside a share you give them, under a name, a logo, colours and an address of their own.",
+  "provider": "Reseller\\ResellerProvider",
+  "autoload": { "Reseller\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "rese",
+    "screens": [
+      { "id": "seller", "area": "account", "path": "customers", "nav": { "label": "My customers", "icon": "handshake", "order": 12 }, "when": { "runtime": true } },
+      { "id": "help", "area": "account", "path": "help", "nav": { "label": "Help and news", "icon": "life-buoy", "order": 13 }, "when": { "runtime": true } },
+      { "id": "admin", "area": "admin", "path": "reseller", "nav": { "label": "Reseller", "icon": "handshake", "group": "Servers", "order": 32 } }
+    ]
+  },
+  "routes": { "root": ["look-files"] },
+  "keywords": ["servers", "customers", "white label", "brand", "domain"]
+}

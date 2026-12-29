@@ -1,0 +1,152 @@
+{
+    "#3f7fbf #2b3440": {
+        "light": {
+            "background": "#eaedf1",
+            "surface": "#fafbfc",
+            "raised": "#f1f3f6",
+            "menu": "#dfe3e9",
+            "line": "#bbc3ce",
+            "text": "#1b2028",
+            "quiet": "#4f5864",
+            "console": "#1b2028",
+            "main": "#3f7fbf",
+            "on": "#000000",
+            "mark": "#3770a8",
+            "said": "#e8e8ea"
+        },
+        "dark": {
+            "background": "#171b22",
+            "surface": "#1f252e",
+            "raised": "#29323d",
+            "menu": "#11151a",
+            "line": "#3e4856",
+            "text": "#ebedef",
+            "quiet": "#b1b7bf",
+            "console": "#0d1014",
+            "main": "#3f7fbf",
+            "on": "#000000",
+            "mark": "#6a9cce",
+            "said": "#e8e8ea"
+        }
+    },
+    "#ffff00 #000000": {
+        "light": {
+            "background": "#ededed",
+            "surface": "#fbfbfb",
+            "raised": "#f4f4f4",
+            "menu": "#e4e4e4",
+            "line": "#c4c4c4",
+            "text": "#212121",
+            "quiet": "#595959",
+            "console": "#212121",
+            "main": "#ffff00",
+            "on": "#161616",
+            "mark": "#767600",
+            "said": "#e8e8ea"
+        },
+        "dark": {
+            "background": "#1c1c1c",
+            "surface": "#262626",
+            "raised": "#333333",
+            "menu": "#161616",
+            "line": "#4a4a4a",
+            "text": "#ededed",
+            "quiet": "#b8b8b8",
+            "console": "#111111",
+            "main": "#ffff00",
+            "on": "#161616",
+            "mark": "#ffff00",
+            "said": "#e8e8ea"
+        }
+    },
+    "#0000ff #ffffff": {
+        "light": {
+            "background": "#ededed",
+            "surface": "#fbfbfb",
+            "raised": "#f4f4f4",
+            "menu": "#e4e4e4",
+            "line": "#c4c4c4",
+            "text": "#212121",
+            "quiet": "#595959",
+            "console": "#212121",
+            "main": "#0000ff",
+            "on": "#ffffff",
+            "mark": "#0000ff",
+            "said": "#e8e8ea"
+        },
+        "dark": {
+            "background": "#1c1c1c",
+            "surface": "#262626",
+            "raised": "#333333",
+            "menu": "#161616",
+            "line": "#4a4a4a",
+            "text": "#ededed",
+            "quiet": "#b8b8b8",
+            "console": "#111111",
+            "main": "#0000ff",
+            "on": "#ffffff",
+            "mark": "#8989ff",
+            "said": "#e8e8ea"
+        }
+    },
+    "#c2577a #3b2a38": {
+        "light": {
+            "background": "#f0eaef",
+            "surface": "#fcfbfc",
+            "raised": "#f5f2f5",
+            "menu": "#e9e0e7",
+            "line": "#ccbcc9",
+            "text": "#271c25",
+            "quiet": "#62505f",
+            "console": "#271c25",
+            "main": "#c2577a",
+            "on": "#000000",
+            "mark": "#ab4d6b",
+            "said": "#e8e8ea"
+        },
+        "dark": {
+            "background": "#21171f",
+            "surface": "#2d202a",
+            "raised": "#3c2a39",
+            "menu": "#191218",
+            "line": "#544050",
+            "text": "#efecee",
+            "quiet": "#beb2bb",
+            "console": "#130e12",
+            "main": "#c2577a",
+            "on": "#000000",
+            "mark": "#cf7d98",
+            "said": "#e8e8ea"
+        }
+    },
+    "#808080 #00ffcc": {
+        "light": {
+            "background": "#e6f4f1",
+            "surface": "#fafdfc",
+            "raised": "#eff8f6",
+            "menu": "#daefeb",
+            "line": "#b2d7d0",
+            "text": "#142e29",
+            "quiet": "#446f66",
+            "console": "#142e29",
+            "main": "#808080",
+            "on": "#161616",
+            "mark": "#717171",
+            "said": "#e8e8ea"
+        },
+        "dark": {
+            "background": "#112723",
+            "surface": "#17362f",
+            "raised": "#1f473f",
+            "menu": "#0d1e1b",
+            "line": "#326258",
+            "text": "#eaf1ef",
+            "quiet": "#a9c6c0",
+            "console": "#0a1715",
+            "main": "#808080",
+            "on": "#161616",
+            "mark": "#9c9c9c",
+            "said": "#e8e8ea"
+        }
+    }
+}

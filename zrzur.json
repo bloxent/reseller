@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "kinds": [
+    { "id": "share", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "held", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "one", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "address", "group": "other", "for": ["person"], "on": true, "mail": true },
+    { "id": "lost", "group": "other", "for": ["person", "event"], "on": true, "mail": true },
+    { "id": "failed", "group": "servers", "for": ["person"], "on": true, "mail": true }
+  ]
+}
